@@ -31,3 +31,7 @@ Não use os dois ao mesmo tempo, senão os avisos vêm em dobro.
 - `palavras` e `ignorar`: o que procurar e o que descartar.
 - `acessorios`: descarta só quando vem antes do produto ("capa para violão").
 - `canais_telegram`: canais públicos a acompanhar.
+
+# Contratações públicas para a Glautech
+
+`licitacoes.py` lê as contratações abertas no PNCP e manda um resumo de segunda a sábado, por volta das 8h17. Ajuste em `licitacoes.json`: `uf` ("" busca no Brasil todo), cidades com destaque e termos.
