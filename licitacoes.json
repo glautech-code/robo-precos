@@ -1,15 +1,84 @@
 {
-  "uf": "MG",
-  "cidades_prioritarias": ["Juiz de Fora"],
-  "modalidades": [4, 6, 8],
+  "buscas": [
+    {
+      "uf": "MG",
+      "modalidade": 4
+    },
+    {
+      "uf": "MG",
+      "modalidade": 6
+    },
+    {
+      "uf": "",
+      "modalidade": 8
+    }
+  ],
+  "cidades_prioritarias": [
+    "Juiz de Fora"
+  ],
+  "estado_prioritario": "MG",
+  "valor_maximo": 500000,
   "dias_a_frente": 60,
   "dias_minimos_para_o_prazo": 2,
   "maximo_por_resumo": 12,
+  "letras_do_inicio_do_objeto": 260,
   "termos_fortes": [
     "(desenvolvimento|criacao|elaboracao|reformulacao|modernizacao|implementacao|manutencao) (e \\w+ |, \\w+ e \\w+ )?(de |do |da |de um |de uma |de novo )?(web ?sites?|sites?|sitios?|portal|portais|softwares?|aplicativos?|landing pages?|sistemas? (web|informatizados?|de informacao|de informatica|computacional|de gestao|digital))",
-    "fabrica de software", "software sob medida", "sistema sob medida", "aplicativo (movel|mobile|para celular)",
-    "automacao de processos", "integracao (de|entre) sistemas", "dashboards?", "business intelligence", "power bi", "paineis? gerencia(l|is)"
+    "fabrica de software",
+    "software sob medida",
+    "sistema sob medida",
+    "aplicativo (movel|mobile|para celular)",
+    "automacao de processos",
+    "integracao (de|entre) sistemas",
+    "dashboards?",
+    "business intelligence",
+    "power bi",
+    "paineis? gerencia(l|is)"
   ],
-  "termos_fracos": ["software", "web ?site", "sistema informatizado", "sistema web", "plataforma (web|digital|online)", "sistema (integrado )?de gestao"],
-  "excluir_fracos": ["licencas?", "licenciamento", "locacao", "cessao", "assinatura", "antivirus", "autocad", "microsoft", "office", "adobe", "equipamentos?", "computadores", "notebooks?", "impressoras?", "medicos?", "hospitalar(es)?", "veiculos?", "combustivel", "frota", "residuos", "ponto eletronico", "ambiental"]
+  "termos_fracos": [
+    "web ?site",
+    "sistema web",
+    "plataforma (web|digital|online)",
+    "sitio eletronico institucional"
+  ],
+  "excluir_fracos": [
+    "licencas?",
+    "licenciamento",
+    "locacao",
+    "cessao",
+    "assinatura",
+    "antivirus",
+    "autocad",
+    "microsoft",
+    "office",
+    "adobe",
+    "equipamentos?",
+    "computadores",
+    "notebooks?",
+    "impressoras?",
+    "medicos?",
+    "hospitalar(es)?",
+    "veiculos?",
+    "combustivel",
+    "frota",
+    "residuos",
+    "ponto eletronico",
+    "ambiental"
+  ],
+  "excluir_sempre": [
+    "subscricao",
+    "licencas?",
+    "wi ?fi",
+    "firewall",
+    "servidores? x86",
+    "raios? x",
+    "ar condicionado",
+    "aereas?",
+    "topografi\\w*",
+    "engenharia civil",
+    "obras?",
+    "portal de entrada",
+    "curso",
+    "pneus"
+  ]
 }

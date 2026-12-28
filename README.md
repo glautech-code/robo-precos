@@ -34,4 +34,4 @@ Não use os dois ao mesmo tempo, senão os avisos vêm em dobro.
 
 # Contratações públicas para a Glautech
 
-`licitacoes.py` lê as contratações abertas no PNCP e manda um resumo de segunda a sábado, por volta das 8h17. Ajuste em `licitacoes.json`: `uf` ("" busca no Brasil todo), cidades com destaque e termos.
+`licitacoes.py` lê as contratações abertas no PNCP e manda um resumo de segunda a sábado, por volta das 8h17. Ajuste em `licitacoes.json`: `buscas` (estado e modalidade; `"uf": ""` é o Brasil todo; 4 concorrência, 6 pregão, 8 dispensa), `valor_maximo`, cidades com destaque e termos.

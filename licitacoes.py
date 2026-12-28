@@ -20,15 +20,18 @@ def tem(termos, texto):
 
 
 def serve(objeto):
-    t = robo.simples(objeto)
+    # Só o começo: textos longos citam "software" ou "site" de passagem.
+    t = robo.simples(re.sub(r"^\s*\[[^\]]*\]\s*-?", "", objeto))[:CFG["letras_do_inicio_do_objeto"]]
+    if tem(CFG["excluir_sempre"], t):
+        return False
     return tem(CFG["termos_fortes"], t) or (tem(CFG["termos_fracos"], t) and not tem(CFG["excluir_fracos"], t))
 
 
-def pagina(modalidade, n, agora):
+def pagina(modalidade, uf, n, agora):
     q = {"dataFinal": (agora + timedelta(days=CFG["dias_a_frente"])).strftime("%Y%m%d"),
          "codigoModalidadeContratacao": modalidade, "pagina": n, "tamanhoPagina": 50}
-    if CFG["uf"]:
-        q["uf"] = CFG["uf"]
+    if uf:
+        q["uf"] = uf
     for tentativa in range(4):
         try:
             corpo = robo.baixar(API + urllib.parse.urlencode(q))
@@ -42,11 +45,12 @@ def pagina(modalidade, n, agora):
 def ler(agora):
     """Devolve (contratações, falhas). Uma falha não derruba o que já foi lido."""
     itens, falhas = {}, []
-    for m in CFG["modalidades"]:
+    for b in CFG["buscas"]:
+        m, uf = b["modalidade"], b["uf"]
         n = total = 1
         while n <= total:
             try:
-                d = pagina(m, n, agora)
+                d = pagina(m, uf, n, agora)
             except RuntimeError as e:
                 falhas.append(str(e))
                 break
@@ -54,7 +58,7 @@ def ler(agora):
             for c in d.get("data") or []:
                 itens[c["numeroControlePNCP"]] = c
             n += 1
-        print(f"Modalidade {m}: {n - 1} de {total} páginas")
+        print(f"Modalidade {m} em {uf or 'todo o Brasil'}: {n - 1} de {total} páginas", flush=True)
     return list(itens.values()), falhas
 
 
@@ -68,8 +72,8 @@ def prazo(c):
 def escolher(itens, agora):
     limite = agora + timedelta(days=CFG["dias_minimos_para_o_prazo"])
     bons = [c for c in itens if c.get("situacaoCompraId") == 1 and prazo(c) and prazo(c) >= limite
-            and serve(c.get("objetoCompra") or "")]
-    return sorted(bons, key=lambda c: (not perto(c), prazo(c)))
+            and (c.get("valorTotalEstimado") or 0) <= CFG["valor_maximo"] and serve(c.get("objetoCompra") or "")]
+    return sorted(bons, key=lambda c: (not perto(c), (c.get("unidadeOrgao") or {}).get("ufSigla") != CFG["estado_prioritario"], prazo(c)))
 
 
 def perto(c):
