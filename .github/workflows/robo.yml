@@ -1,0 +1,36 @@
+name: Robo de precos
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "O que fazer"
+        type: choice
+        options: [rodar, teste, simular]
+        default: rodar
+permissions:
+  contents: read
+concurrency:
+  group: robo
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MODO: ${{ inputs.modo || 'rodar' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: estado
+          key: vistos-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: vistos-
+      - run: python3 robo.py "$MODO"
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('estado/vistos.json') != ''
+        with:
+          path: estado
+          key: vistos-${{ github.run_id }}-${{ github.run_attempt }}
