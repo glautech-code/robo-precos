@@ -1,6 +1,6 @@
 {
   "maximo_por_resumo": 8,
-  "nota_minima": 4,
+  "nota_minima": 5,
   "nota_minima_minas": 2,
   "fontes": [
     {
@@ -70,8 +70,7 @@
       "nome": "aplicativos",
       "termos": [
         "aplicativos?",
-        "apps?",
-        "games?"
+        "apps?"
       ]
     },
     {

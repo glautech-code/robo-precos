@@ -36,7 +36,7 @@ class Pagina(HTMLParser):
         elif tag in ("h1", "h2", "title"):
             self.em.add(tag)
             if tag != "title":
-                self.titulos.append("")
+                self.titulos.append([tag, ""])
         self.partes.append(" ")
 
     def handle_endtag(self, tag):
@@ -48,15 +48,16 @@ class Pagina(HTMLParser):
         self.partes.append(" ")
 
     def handle_data(self, d):
-        if "title" in self.em and not self.titulo:
-            self.titulo = d.strip()
+        if "title" in self.em:
+            self.titulo = self.titulo or d.strip()
+            return
         if self.link is not None:
             self.link[1] += " " + d
         if self.pular:
             return
         self.partes.append(d)
         if self.em & {"h1", "h2"}:
-            self.titulos[-1] += d
+            self.titulos[-1][1] += d
 
 
 def abrir(url):
@@ -130,7 +131,7 @@ def avaliar(url, texto_link, fonte, hoje):
     texto = limpo("".join(p.partes))
     if fonte["cortar_apos"] and fonte["cortar_apos"] in texto:
         texto = texto[:texto.index(fonte["cortar_apos"])]
-    h = next((limpo(x) for x in p.titulos if limpo(x) and not re.match(r"(?i)portal enap", limpo(x))), "")
+    h = next((limpo(x) for _, x in sorted(p.titulos, key=lambda t: t[0]) if limpo(x) and not re.match(r"(?i)portal enap", limpo(x))), "")
     titulo = h or (texto_link if len(texto_link) > 15 else "") or re.split(r" [|·-] ", p.titulo)[0]
     onde = texto.find(titulo) if titulo else -1
     corpo = texto[max(0, onde):][:5000]
@@ -165,7 +166,14 @@ def palavras(titulo):
     return {p for p in re.findall(r"[a-z0-9]+", robo.simples(titulo)) if p not in VAZIAS and len(p) > 1}
 
 
+def marcas(titulo):
+    """Nomes próprios com maiúscula no meio, como InovaCAR: se coincidem, é o mesmo edital."""
+    return set(re.findall(r"\b[A-Z][a-z]+[A-Z]\w*", titulo))
+
+
 def repetido(titulo, outros):
+    if any(marcas(titulo) & marcas(o) for o in outros):
+        return True
     a = palavras(titulo)
     return any(a and b and len(a & b) / min(len(a), len(b)) >= 0.7 and len(a & b) >= min(2, len(a), len(b))
                for b in map(palavras, outros))
