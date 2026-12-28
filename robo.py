@@ -103,6 +103,10 @@ def ler_telegram(canal):
     p.feed(baixar(f"https://t.me/s/{canal}"))
     if not p.posts:
         raise RuntimeError("nenhuma mensagem (canal fechado ou página mudou)")
+    com_texto = sum(bool(post["texto"].strip()) for post in p.posts)
+    if not com_texto:
+        raise RuntimeError("mensagens sem texto (a página mudou)")
+    print(f"@{canal}: {com_texto} mensagens com texto")
     for post in p.posts:
         linhas = [l.strip() for l in post["texto"].splitlines() if l.strip()]
         # Post com vários produtos: cada linha de produto vai até a próxima linha de produto.
@@ -205,7 +209,7 @@ def rodada(simular=False):
         try:
             ofertas = list(ler())
             ok += 1
-            print(f"{nome}: {len(ofertas)} ofertas lidas")
+            print(f"{nome}: {len(ofertas)} ofertas" + (" lidas" if nome == "Promobit" else " de câmera ou violão"))
         except Exception as e:
             print(f"{nome}: falhou ({type(e).__name__}: {e})")
             continue
@@ -237,7 +241,8 @@ def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "rodar"
     if modo != "simular":
         if not os.getenv("TELEGRAM_TOKEN"):
-            sys.exit("Falta o TELEGRAM_TOKEN (veja o README).")
+            print("Falta o TELEGRAM_TOKEN: nada foi verificado (veja o README).")
+            return
         if not os.getenv("TELEGRAM_CHAT_ID"):
             return responder_id()
     if modo == "teste":
