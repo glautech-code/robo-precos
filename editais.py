@@ -131,7 +131,9 @@ def avaliar(url, texto_link, fonte, hoje):
     texto = limpo("".join(p.partes))
     if fonte["cortar_apos"] and fonte["cortar_apos"] in texto:
         texto = texto[:texto.index(fonte["cortar_apos"])]
-    h = next((limpo(x) for _, x in sorted(p.titulos, key=lambda t: t[0]) if limpo(x) and not re.match(r"(?i)portal enap", limpo(x))), "")
+    tem_h1 = any(tag == "h1" and limpo(x) for tag, x in p.titulos)
+    h = next((limpo(x) for tag, x in sorted(p.titulos, key=lambda t: t[0])
+              if limpo(x) and (tag == "h1" or tem_h1) and not re.match(r"(?i)portal enap", limpo(x))), "")
     titulo = h or (texto_link if len(texto_link) > 15 else "") or re.split(r" [|·-] ", p.titulo)[0]
     onde = texto.find(titulo) if titulo else -1
     corpo = texto[max(0, onde):][:5000]
