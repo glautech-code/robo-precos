@@ -3,20 +3,157 @@
   "nota_minima": 4,
   "nota_minima_minas": 2,
   "fontes": [
-    {"nome": "editais.tech", "pagina": "https://editais.tech/", "links": "^https://editais\\.tech/editais/[^/]+$", "cortar_apos": "Como funciona do CNPJ"},
-    {"nome": "CaptaSafe", "pagina": "https://funding.captasafe.com/editais?situacao=disponiveis&uf=&agencia=&tipo=&q=", "links": "^https://funding\\.captasafe\\.com/oportunidade/[^/]+$", "cortar_apos": ""},
-    {"nome": "FAPEMIG", "pagina": "https://fapemig.br/", "links": "^https://fapemig\\.br/oportunidades/chamadas-e-editais/[^/]+$", "cortar_apos": "", "local": "minas gerais"},
-    {"nome": "Desafios Enap", "pagina": "https://desafios.enap.gov.br/desafios/", "links": "^https?://desafios\\.enap\\.gov\\.br/desafios/[^/]+/?$", "cortar_apos": "", "local": "nacional"}
+    {
+      "nome": "editais.tech",
+      "pagina": "https://editais.tech/",
+      "links": "^https://editais\\.tech/editais/[^/]+$",
+      "cortar_apos": "Como funciona do CNPJ",
+      "bonus": 3
+    },
+    {
+      "nome": "CaptaSafe",
+      "pagina": "https://funding.captasafe.com/editais?situacao=disponiveis&uf=&agencia=&tipo=&q=",
+      "links": "^https://funding\\.captasafe\\.com/oportunidade/[^/]+$",
+      "cortar_apos": "",
+      "ignorar": "lei-de-informatica|lei-do-bem|cpsi-compras-inovacao|programa-mover|pd-anp|global-innovation-fund|bid-lab|horizon-europe"
+    },
+    {
+      "nome": "FAPEMIG",
+      "pagina": "https://fapemig.br/",
+      "links": "^https://fapemig\\.br/oportunidades/chamadas-e-editais/[^/]+$",
+      "cortar_apos": "",
+      "local": "minas gerais"
+    },
+    {
+      "nome": "Desafios Enap",
+      "pagina": "https://desafios.enap.gov.br/desafios/",
+      "links": "^https?://desafios\\.enap\\.gov\\.br/desafios/[^/]+/?$",
+      "cortar_apos": "",
+      "local": "nacional",
+      "exigir_prazo": true
+    }
   ],
   "portfolio": [
-    {"nome": "painéis e dados (Glautech Analytics)", "termos": ["dashboards?", "paineis?", "painel", "analytics", "business intelligence", "ciencia de dados", "analise de dados", "inteligencia de dados", "dados abertos", "acesso (a|aos) dados", "geoespacia(l|is)", "georreferencia\\w*"]},
-    {"nome": "sistemas e sites sob medida", "termos": ["softwares?", "sistemas? (web|digita(l|is)|de informacao|de gestao)", "plataformas? digita(l|is)", "solucoes (tecnologicas|digitais|de tecnologia)", "transformacao digital", "tecnologias? da informacao", "tic", "tics", "tecnologias digitais", "codigo aberto"]},
-    {"nome": "aplicativos", "termos": ["aplicativos?", "apps?", "games?"]},
-    {"nome": "automação e IA", "termos": ["automacao", "inteligencia artificial", "ia", "integracao de sistemas"]},
-    {"nome": "gestão de pequenos negócios (Malabar Flux)", "termos": ["fluxo de caixa", "gestao financeira", "educacao financeira", "pequenos negocios", "fintechs?"]},
-    {"nome": "emprego (+Emprega)", "termos": ["empregabilidade", "vagas de emprego", "geracao de (emprego|renda)", "qualificacao profissional", "mercado de trabalho"]},
-    {"nome": "projetos sociais (Instituto Avance)", "termos": ["terceiro setor", "impacto social", "negocios? de impacto", "organizacoes da sociedade civil", "ongs?"]},
-    {"nome": "governo digital", "termos": ["govtechs?", "gestao publica", "servicos publicos", "cidades inteligentes", "desafios? publicos?", "cpsi", "solucoes? inovadoras?"]}
+    {
+      "nome": "painéis e dados (Glautech Analytics)",
+      "termos": [
+        "dashboards?",
+        "analytics",
+        "business intelligence",
+        "ciencia de dados",
+        "analise de dados",
+        "inteligencia de dados",
+        "dados abertos",
+        "acesso (a|aos) dados",
+        "geoespacia(l|is)",
+        "georreferencia\\w*",
+        "paineis? de (dados|gestao|indicadores)",
+        "base de dados"
+      ]
+    },
+    {
+      "nome": "sistemas e sites sob medida",
+      "termos": [
+        "softwares?",
+        "sistemas? (web|digita(l|is)|de informacao|de gestao)",
+        "plataformas? digita(l|is)",
+        "solucoes (tecnologicas|digitais|de tecnologia)",
+        "transformacao digital",
+        "tecnologias? da informacao",
+        "tic",
+        "tics",
+        "tecnologias digitais",
+        "codigo aberto"
+      ]
+    },
+    {
+      "nome": "aplicativos",
+      "termos": [
+        "aplicativos?",
+        "apps?",
+        "games?"
+      ]
+    },
+    {
+      "nome": "automação e IA",
+      "termos": [
+        "automacao",
+        "inteligencia artificial",
+        "ia",
+        "integracao de sistemas"
+      ]
+    },
+    {
+      "nome": "gestão de pequenos negócios (Malabar Flux)",
+      "termos": [
+        "fluxo de caixa",
+        "gestao financeira",
+        "educacao financeira",
+        "pequenos negocios",
+        "fintechs?"
+      ]
+    },
+    {
+      "nome": "emprego (+Emprega)",
+      "termos": [
+        "empregabilidade",
+        "vagas de emprego",
+        "geracao de (emprego|renda)",
+        "qualificacao profissional",
+        "mercado de trabalho"
+      ]
+    },
+    {
+      "nome": "projetos sociais (Instituto Avance)",
+      "termos": [
+        "terceiro setor",
+        "impacto social",
+        "negocios? de impacto",
+        "organizacoes da sociedade civil",
+        "ongs?"
+      ]
+    },
+    {
+      "nome": "governo digital",
+      "termos": [
+        "govtechs?",
+        "gestao publica",
+        "servicos publicos",
+        "cidades inteligentes",
+        "desafios? publicos?",
+        "cpsi",
+        "solucoes? inovadoras?"
+      ]
+    }
   ],
-  "fora_do_perfil": ["aco", "cimento", "submarinas?", "reciclagem", "pesquisa clinica", "nao clinica", "minerais", "bolsistas?", "iniciacao cientifica", "mestrado", "internacionalizacao", "agroindustria(l|is)", "descarbonizacao", "horizon\\w*", "automotiv\\w*", "organizacao de eventos", "institutos federais", "hidro", "bio\\w+"]
+  "fora_do_perfil": [
+    "aco",
+    "cimento",
+    "submarinas?",
+    "reciclagem",
+    "pesquisa clinica",
+    "nao clinica",
+    "minerais",
+    "bolsistas?",
+    "iniciacao cientifica",
+    "mestrado",
+    "internacionalizacao",
+    "agroindustria(l|is)",
+    "descarbonizacao",
+    "horizon\\w*",
+    "automotiv\\w*",
+    "organizacao de eventos",
+    "institutos federais",
+    "hidro",
+    "bio\\w+",
+    "cooperamais",
+    "cooperativas?",
+    "petroleo",
+    "nordeste",
+    "belem",
+    "gurupi",
+    "rhae",
+    "bolsas",
+    "agricultura"
+  ]
 }
