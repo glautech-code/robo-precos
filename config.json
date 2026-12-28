@@ -1,0 +1,18 @@
+{
+  "canais_telegram": ["pelandobr", "cupons_desconto", "radarofertasbugs"],
+  "promobit_paginas": 3,
+  "idade_maxima_horas": 6,
+  "desconto_minimo_pct": 60,
+  "ignorar": ["celular", "smartphone", "iphone", "galaxy", "motorola", "moto g", "redmi", "poco", "tablet", "ipad", "notebook", "webcam", "seguranca", "wifi", "wi-fi", "ip66", "vigilancia", "intelbras", "baba eletronica", "camera de re", "veicular", "drone", "curso", "livro", "brinquedo", "infantil", "miniatura", "chaveiro", "lego", "quadro", "camiseta"],
+  "acessorios": ["capa", "capinha", "case", "bag", "bolsa", "mochila", "suporte", "tripe", "bateria para", "carregador", "cartao de memoria", "pelicula", "alca", "corda", "cordas", "encordoamento", "palheta", "capotraste", "afinador", "correia", "pedestal", "lente"],
+  "categorias": [
+    {"nome": "Câmera profissional", "emoji": "📷", "preco_suspeito": 1200,
+     "palavras": ["mirrorless", "dslr", "canon eos", "canon rebel", "sony alpha", "sony zv", "sony a6", "sony a7", "nikon z", "nikon d", "fujifilm x", "lumix"]},
+    {"nome": "Câmera", "emoji": "📷", "preco_suspeito": 250,
+     "palavras": ["camera fotografica", "camera digital", "camera instantanea", "camera canon", "camera sony", "camera nikon", "camera fujifilm", "camera kodak", "instax", "cyber-shot", "powershot", "gopro", "osmo pocket", "osmo action", "insta360"]},
+    {"nome": "Violão de marca", "emoji": "🎸", "preco_suspeito": 450,
+     "palavras": ["violao yamaha", "violao takamine", "violao taylor", "violao fender", "violao epiphone", "violao ibanez", "violao cort", "violao martin", "violao gibson"]},
+    {"nome": "Violão", "emoji": "🎸", "preco_suspeito": 180,
+     "palavras": ["violao", "violoes"]}
+  ]
+}
