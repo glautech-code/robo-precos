@@ -1,0 +1,36 @@
+name: Editais de projetos para a Glautech
+on:
+  schedule:
+    - cron: "41 11 * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "O que fazer"
+        type: choice
+        options: [enviar, simular]
+        default: enviar
+permissions:
+  contents: read
+concurrency:
+  group: editais
+jobs:
+  editais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MODO: ${{ inputs.modo || 'enviar' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: estado-editais
+          key: editais-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: editais-
+      - run: python3 editais.py "$MODO"
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('estado-editais/vistos.json') != ''
+        with:
+          path: estado-editais
+          key: editais-${{ github.run_id }}-${{ github.run_attempt }}
